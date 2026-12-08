@@ -213,8 +213,3 @@ export function confirmDialog({ title, body, confirmText = '是', cancelText = '
   }, { title });
   return done.then((result) => result === true);
 }
-
-/** 把一段文字照換行切成幾個段落節點（保留空行）。 */
-export function paragraphs(text) {
-  return String(text).split('\n').map((line) => el('div', { class: 'para' }, line || ' '));
-}

@@ -33,12 +33,6 @@ export function fmtDateTime(iso) {
   return p ? `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}` : '—';
 }
 
-/** 8/5 14:30（同一年裡的事，省掉年份） */
-export function fmtShortDateTime(iso) {
-  const p = parts(iso);
-  return p ? `${p.month}/${p.day} ${p.hour}:${p.minute}` : '—';
-}
-
 /** 後端給的純日期字串 '2026-08-01' → 2026/8/1。這種沒有時區問題，直接拆。 */
 export function fmtPlainDate(text) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text ?? '');
